@@ -54,6 +54,20 @@ footer{margin:40px 0 15px;color:var(--muted);font-size:12px}
 .lesson-destination{scroll-margin-top:24px}
 @media(max-width:640px){.learning-path{padding:14px}.learning-path-list{grid-template-columns:1fr}.learning-path h3{font-size:18px}}
 
+
+/* Connected lesson sequence */
+.learning-path{display:none!important}
+.learning-journey{margin:22px 0 28px;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(83,115,220,.10),rgba(38,180,151,.08))}
+.learning-journey h3{margin:0 0 6px;font-size:20px}.learning-journey p{margin:0;color:var(--muted);line-height:1.6}
+.journey-map{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.journey-map a{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card,rgba(255,255,255,.75));color:var(--text);font-size:12px;font-weight:700;text-decoration:none}
+.journey-map a b{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:var(--accent,#536fd4);color:#fff;font-size:11px}
+.lesson-bridge{margin:14px 0 18px;padding:13px 15px;border-left:4px solid var(--accent,#319b91);border-radius:9px;background:rgba(45,158,145,.09);font-size:13px;line-height:1.6;color:var(--text)}
+.lesson-bridge .bridge-label{display:block;margin-bottom:3px;color:var(--accent,#238b82);font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase}
+.lesson-bridge strong{font-weight:800}
+.lesson-destination{scroll-margin-top:22px}
+@media(max-width:640px){.learning-journey{padding:14px}.learning-journey h3{font-size:18px}.journey-map{gap:6px}.journey-map a{font-size:11px;padding:7px 8px}}
+
 </style>
 </head>
 <body>
@@ -1245,6 +1259,146 @@ Object.entries(P).forEach(([id,p])=>{
  const para=document.createElement("p");para.textContent=why;body.append(a,para);li.append(body);list.append(li);});
  const end=document.createElement("div");end.className="learning-path-transition";const b=document.createElement("strong");b.textContent="By the end of this sequence: ";end.append(b,document.createTextNode(p.end));
  box.append(head,list,end);const sh=sec.querySelector(".sectionhead");if(sh)sh.after(box);else sec.prepend(box);
+});
+})();
+
+</script>
+<script>
+
+/* Connected lesson sequence: reorder the actual lesson content and insert explicit conceptual bridges. */
+(()=>{
+const journeys={
+architecture:{intro:"Follow the request from the user's device into the backend. Then organise the backend, model the booking workflow, define interfaces, choose communication styles and handle failures between components.",steps:[
+["2.1 The big picture: components and trust boundaries","We have identified the system boundary and its actors. Next we need to decide how the responsibilities inside our backend are organised."],
+["2.2 Modular monolith vs microservices","We now know where responsibilities live. Before services can talk, we need to model the booking and payment lifecycles that those responsibilities must protect."],
+["2.3 State machines: the heart of booking logic","The workflow has valid states and transitions. Those rules must now be exposed to the client and other components through explicit contracts."],
+["2.4 API contracts","The API defines what a caller can ask for and what it gets back. The next decision is whether the caller waits for the work or the work continues independently."],
+["2.5 Synchronous vs asynchronous work","We can now distinguish immediate answers from deferred work. Deferred work needs a reliable hand-off, which is why queues and events exist."],
+["2.6 Consistency across boundaries","Once work crosses component and service boundaries, partial success becomes possible. This lesson develops the patterns that keep those steps recoverable."]
+],finish:"You can trace a booking end to end: system boundary → backend modules → business states → API contract → sync/async work → consistency and recovery."},
+data:{intro:"Start by representing the real business. Then protect the rules that must always hold when people act simultaneously. Only after correctness do we optimise, evolve and protect the data over time.",steps:[
+["3.1 Model the business, not the screens","The entities and relationships tell us what facts exist. The next question is what must remain true when two people try to change those facts at once."],
+["3.2 Concurrency: two people, one nurse, one slot","Transactions and constraints protect the business rules. Isolation levels explain exactly which concurrent outcomes the database permits."],
+["3.7 Subtler database topics","With correctness understood, we can optimise the queries the product actually runs rather than guessing where speed is needed."],
+["3.3 Indexes and query performance","Indexes improve selected reads but add write and storage cost. Once the schema is tuned, we need a safe way to change it while the product is live."],
+["3.4 Migrations: changing the schema with live data","Migrations help the database evolve. But a production database also needs protection against accidental loss, corruption and infrastructure failure."],
+["3.5 Backups, replication and recovery","Recovery protects availability and data integrity. The final step is governing the data throughout its life: access, audit, retention and deletion."],
+["3.6 Data lifecycle, access and audit","This closes the data lifecycle and gives security and compliance concrete rules to enforce."]
+],finish:"The data model is now grounded in the business, safe under concurrency, performant, evolvable, recoverable and governed."},
+security:{intro:"Security is a chain: establish identity, decide what that identity may access, examine how the rules can be abused, protect information and handle sensitive workflows.",steps:[
+["4.1 Authentication: proving who you are","Once the system knows who is making a request, it still needs to decide what that person is allowed to do."],
+["4.2 Authorization: the bug that causes real breaches","Access rules are now explicit. Threat modelling tests those rules against realistic attackers, mistakes and abuse cases."],
+["4.3 Threat modelling in 20 minutes","The threat model identifies what needs protection. Next we apply technical safeguards to data and credentials."],
+["4.4 Encryption, secrets and transport","Encryption and secret handling protect information, but protection also means not collecting or keeping unnecessary information."],
+["4.5 Privacy by design","Privacy rules affect integrations too. Payment callbacks and webhooks must be verified before they can change protected business state."],
+["4.6 Securing payments and webhooks","The deeper design topics bring the controls together across sessions, relationships, emergency access and key management."],
+["4.7 Deeper security design","These controls should now be carried into every feature, test, deployment and incident procedure."]
+],finish:"You can explain who may access which data, how abuse is anticipated, how sensitive information is protected and how exceptions are audited."},
+reliability:{intro:"Reliability begins with a measurable promise. Then make individual requests safe under delay and retry, contain failing dependencies, manage load and plan for disaster.",steps:[
+["5.1 Define “good enough” first: SLIs, SLOs and error budgets","A service objective tells us what matters. Now we examine the most common threat to that objective: slow or failed network calls."],
+["5.2 Timeouts, retries and backoff","Retries can cause the same operation to run more than once. Before relying on retries, make important operations safe to repeat."],
+["5.4 Idempotency in practice","With duplicate requests controlled, we can protect the rest of the system when a dependency remains unhealthy."],
+["5.3 Circuit breakers and graceful degradation","Circuit breakers contain dependency failures. The next question is whether the system has enough capacity for normal and peak demand."],
+["5.5 Capacity and scaling: measure before spending","Capacity planning addresses expected load. At scale, queues, latency and resource contention create additional failure modes."],
+["5.7 Failure modes at scale","Some failures affect an entire region or data store. Disaster recovery plans how to restore service and data after that class of incident."],
+["5.6 Disaster recovery options","The result is a reliability strategy based on user promises, safe requests, containment, capacity and tested recovery."]
+],finish:"You can reason from an SLO down to a single request retry and back up to overload and disaster recovery."},
+cloud:{intro:"First understand the network perimeter. Then choose where components run, make environments repeatable, automate infrastructure and releases, and observe the live system.",steps:[
+["6.1 Network layout: what is exposed to the internet?","Once we know what is public and private, we can choose suitable places to run the API, workers and data services."],
+["6.2 Choosing compute","Compute choices determine how the application runs. We now need separate, controlled environments so changes can be tested safely."],
+["6.3 Environments and configuration","Separate environments create repeatability needs. Infrastructure as Code makes those environments reviewable and reproducible."],
+["6.5 Infrastructure as Code","Now infrastructure changes can be versioned. CI/CD uses that repeatability to test and release application changes safely."],
+["6.4 CI/CD and safe releases","A deployment pipeline tells us how changes reach production. Observability tells us whether the running system is behaving correctly."],
+["6.6 Observability: knowing what the system is doing","Once usage is visible, we can connect resource consumption to real workloads and manage cloud cost deliberately."],
+["6.7 Cloud cost awareness","Cost and operations mature together as the product grows; the final lesson connects the operational practices into a sustainable service."],
+["6.8 Maturing your operations","You now have the operating environment around the product: network, compute, configuration, delivery, visibility and cost."]
+],finish:"Cloud is not a provider checklist. It is a repeatable, secure and observable way to run the architecture."},
+testing:{intro:"Begin with the behaviour the client expects. Convert it into test cases, decide which test level proves each rule, make tests repeatable and then test non-functional risks and acceptance.",steps:[
+["7.2 From acceptance criteria to test cases","Acceptance criteria define what success means. The test pyramid helps choose the cheapest level that can prove each behaviour."],
+["7.1 The test pyramid: where to spend effort","We know which test layers to use. Their results are only trustworthy when data, environments and external dependencies are controlled."],
+["7.3 Test data, environments and unreliable dependencies","Reliable test environments let us go deeper into specialist techniques such as contract, property-based and mutation testing."],
+["7.7 Deeper testing techniques","After correctness at each layer, test how the system behaves under load and degraded performance."],
+["7.4 Performance testing types","Performance is one non-functional risk. Security testing checks whether the system rejects actions that users must not be allowed to perform."],
+["7.5 Security and access-control testing","Technical tests provide evidence, but business stakeholders must still confirm that the delivered workflow meets their needs."],
+["7.6 UAT, defects and release criteria","UAT and release criteria combine technical evidence with business acceptance to decide whether the product is ready."]
+],finish:"You can turn a business promise into a layered test strategy and a defensible release decision."},
+integrations:{intro:"Treat every provider as an independent system. Choose and isolate providers, model the business workflow, verify callbacks, deliver notifications and design for failure and change.",steps:[
+["8.1 The mindset: you are now depending on someone else's uptime","Once we accept that providers can fail, we need a deliberate way to choose them and understand exit costs."],
+["8.6 Choosing and exiting a vendor","Vendor choice is not enough: isolate provider-specific behaviour so changing or replacing a provider does not rewrite the whole product."],
+["8.5 Isolating vendors behind your own interface","With a stable internal boundary, design a concrete workflow first: payments have states, uncertainty and financial consequences."],
+["8.2 The payment lifecycle","The provider may report outcomes asynchronously. Webhooks must be verified and processed safely before they change internal payment state."],
+["8.3 Webhooks done properly","Payment callbacks are one external event. Notifications are another: keep the business event separate from the delivery channel."],
+["8.4 Messaging: the business action is not the message","Once core flows work, harden them against quotas, provider changes, retries and operational surprises."],
+["8.7 Hardening integrations","The product remains the source of truth; providers are replaceable dependencies whose results are validated and reconciled."]
+],finish:"You can design an integration that is replaceable, verifiable, retry-safe and recoverable rather than tightly coupled to a vendor."},
+governance:{intro:"First determine what the platform actually does. Then map the data, assign responsibilities, implement rights and controls, and prepare for incidents and external obligations.",steps:[
+["9.2 What kind of platform are you? Scope changes everything","The business model defines the data and responsibilities. A data-flow map makes those facts visible across users, systems and vendors."],
+["9.1 Start with a data-flow map","With the flows visible, decide who is responsible for each use and what notice, consent or other lawful basis is required."],
+["9.3 Roles and consent","Those responsibilities must become actual product workflows for access, correction, retention and deletion."],
+["9.4 Engineering for rights, retention and deletion","Operational controls must also cover the moment something goes wrong: detecting, assessing and responding to incidents."],
+["9.5 Incidents and breach response","After operational controls are clear, distinguish binding legal obligations from voluntary standards and certification schemes."],
+["9.6 Laws vs standards vs certifications","Only then assess optional ecosystem requirements such as ABDM, if the product's scope and business goals call for them."],
+["9.7 ABDM in a nutshell","The deeper compliance topics bring risk assessments, evidence and data handling together for review with qualified specialists."],
+["9.8 Deeper compliance engineering","Compliance is a continuing operating discipline, not a one-time badge or a blanket promise."]
+],finish:"You can map the product's obligations to concrete data flows, responsibilities, engineering controls and evidence—without assuming a certification."},
+delivery:{intro:"Delivery starts by understanding the work and uncertainty. Then estimate and control scope, define acceptance and payment, price the engagement and agree who supports the product after launch.",steps:[
+["10.1 A realistic delivery shape","A delivery lifecycle gives the work stages. Estimation then asks how much effort and uncertainty sit inside each stage."],
+["10.2 Estimation without false precision","An estimate only means something when the included work is clear. Scope and change control establish that boundary."],
+["10.4 Scope and change control","Once scope is controlled, define the evidence that proves each deliverable is complete and accepted."],
+["10.5 Milestones, acceptance and payments","Milestones and acceptance create the commercial structure. Pricing turns that structure and its risks into a fee model."],
+["10.3 Pricing models and trade-offs","The project does not end at launch. Warranty, maintenance and support define the ongoing obligations."],
+["10.6 Warranty, maintenance, SLA and ownership","Clear support obligations need explicit ownership, escalation and risk visibility."],
+["10.7 Risk register","The deeper commercial topics connect delivery metrics, liability, intellectual property and service commitments."],
+["10.8 Commercial and delivery depth","A successful handover includes agreed scope, acceptance evidence, clear ownership and a funded operating plan."]
+],finish:"You can explain how work is scoped, estimated, accepted, priced, supported and handed over without relying on vague promises."}
+};
+const norm=s=>(s||"").replace(/\s+/g," ").trim().toLowerCase();
+Object.entries(journeys).forEach(([id,journey])=>{
+ const sec=document.getElementById(id);if(!sec)return;
+ sec.querySelectorAll(".learning-path,.learning-journey,.lesson-bridge").forEach(x=>x.remove());
+ const topicEls=[...sec.querySelectorAll(":scope > .topic")];
+ const byTitle=new Map();
+ topicEls.forEach(t=>{
+   const h=t.querySelector("h3");if(!h)return;
+   const title=h.textContent.replace(/\s+/g," ").trim();
+   if(!/^\d+\.\d+/.test(title))return;
+   const nodes=[];let n=t;
+   while(n && !(n!==t && n.matches?.(":scope > .topic"))){nodes.push(n);n=n.nextElementSibling;}
+   byTitle.set(norm(title),{title,nodes});
+ });
+ const ordered=journey.steps.map(([title,bridge])=>({title,bridge,block:byTitle.get(norm(title))})).filter(x=>x.block);
+ if(!ordered.length)return;
+ const first=ordered.map(x=>x.block.nodes[0]).sort((a,b)=>[...a.parentElement.children].indexOf(a)-[...b.parentElement.children].indexOf(b))[0];
+ const marker=document.createComment("connected lesson order");
+ first.parentNode.insertBefore(marker,first);
+ const frag=document.createDocumentFragment();
+ ordered.forEach((entry,i)=>{
+   if(i>0){
+     const bridge=document.createElement("div");bridge.className="lesson-bridge";
+     const label=document.createElement("span");label.className="bridge-label";label.textContent="Why this is the next lesson";
+     const strong=document.createElement("strong");strong.textContent="From "+ordered[i-1].title.replace(/^\d+\.\d+\s*/,"")+" → "+entry.title.replace(/^\d+\.\d+\s*/,"")+". ";
+     bridge.append(label,strong,document.createTextNode(entry.bridge));
+     frag.append(bridge);
+   }
+   entry.block.nodes.forEach(node=>frag.append(node));
+   const h=entry.block.nodes[0]?.querySelector?.("h3");
+   if(h){h.classList.add("lesson-destination");if(!h.id)h.id="guided-"+id+"-"+norm(entry.title).replace(/[^a-z0-9]+/g,"-");entry.anchor=h.id;}
+ });
+ marker.replaceWith(frag);
+ const card=document.createElement("div");card.className="learning-journey";
+ const h=document.createElement("h3");h.textContent="The learning route";
+ const p=document.createElement("p");p.textContent=journey.intro;
+ const map=document.createElement("nav");map.className="journey-map";map.setAttribute("aria-label","Lesson sequence");
+ ordered.forEach((entry,i)=>{
+   const a=document.createElement("a");a.href="#"+entry.anchor;
+   const b=document.createElement("b");b.textContent=String(i+1);
+   a.append(b,document.createTextNode(entry.title.replace(/^\d+\.\d+\s*/,"")));
+   a.addEventListener("click",e=>{e.preventDefault();document.getElementById(entry.anchor)?.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#"+entry.anchor);});
+   map.append(a);
+ });
+ const end=document.createElement("p");end.style.marginTop="14px";const strong=document.createElement("strong");strong.textContent="At the end: ";end.append(strong,document.createTextNode(journey.finish));
+ card.append(h,p,map,end);
+ const sh=sec.querySelector(":scope > .sectionhead");if(sh)sh.after(card);else sec.prepend(card);
 });
 })();
 
