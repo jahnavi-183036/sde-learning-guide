@@ -1363,7 +1363,7 @@ Object.entries(journeys).forEach(([id,journey])=>{
    const title=h.textContent.replace(/\s+/g," ").trim();
    if(!/^\d+\.\d+/.test(title))return;
    const nodes=[];let n=t;
-   while(n && !(n!==t && n.matches?.(":scope > .topic"))){nodes.push(n);n=n.nextElementSibling;}
+   while(n && !(n!==t && n.classList?.contains("topic"))){nodes.push(n);n=n.nextElementSibling;}
    byTitle.set(norm(title),{title,nodes});
  });
  const ordered=journey.steps.map(([title,bridge])=>({title,bridge,block:byTitle.get(norm(title))})).filter(x=>x.block);
