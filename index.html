@@ -89,6 +89,7 @@ footer{margin:40px 0 15px;color:var(--muted);font-size:12px}
     <button data-page="delivery"><span class="num">10</span>Delivery & commercials</button>
     <button data-page="capstone"><span class="num">★</span>Healthcare case study</button>
     <button data-page="glossary"><span class="num">Aa</span>Glossary</button>
+    <button data-page="video-roadmap"><span class="num">▶</span>Video learning path</button>
     <button data-page="resources"><span class="num">↗</span>Resource library</button>
   </nav>
 </aside>
@@ -1076,6 +1077,57 @@ footer{margin:40px 0 15px;color:var(--muted);font-size:12px}
 <div class="term"><dt>Ubiquitous language <span class="lvl a">Advanced</span></dt><dd>A shared vocabulary used identically by business people and developers, including in code.</dd><div class="meta">Module 01 · Product discovery</div></div>
 <div class="term"><dt>User journey <span class="lvl b">Beginner</span></dt><dd>The end-to-end experience of a person achieving a goal, including emotions and pain points.</dd><div class="meta">Module 01 · Product discovery</div></div>
 </dl></div>
+</section>
+
+<section id="video-roadmap" class="section">
+<div class="sectionhead"><span class="tag">WATCH WITH A PURPOSE</span><h2>Your video learning path</h2><p>A curated sequence for understanding how a real software product works. This is not a backend-engineer interview syllabus. Your target is to understand the system well enough to make product and technical decisions, challenge assumptions and lead specialists.</p></div>
+<div class="callout"><b>How to use this:</b> Watch the topics in order, not every video in every playlist. The playlist pages do not expose a reliably verifiable episode-by-episode catalogue here, so the sequence below is organised by topic rather than invented video titles or episode numbers. Open the playlist and use its own video titles to find the matching topic.</div>
+<div class="card"><span class="tag">MAIN COURSE</span><h3>Hussein Nasser — Backend Engineering (Beginner)</h3><p>Use this as your foundation. It covers the moving parts behind a web application: communication, servers, databases, proxies, caching, queues and security.</p><p><a href="https://www.youtube.com/playlist?list=PLQnljOFTspQUNnO4p00ua_C5mKTfldiYT" target="_blank" rel="noopener"><b>Open the Beginner playlist ↗</b></a></p><p class="small">Suggested pace: 5–7 focused hours per week. Pause after each topic and explain it using the CareAtHome example below.</p></div>
+<div class="topic"><span class="lvl b">Phase 1</span><h3>Understand how a request travels</h3></div>
+<div class="grid">
+<div class="card concept"><h3>1. Communication protocols</h3><p>Understand why two computers need agreed rules to exchange information. Get the broad purpose of TCP and UDP; don't dive into packet-level detail yet.</p><p><b>Ask:</b> What happens between tapping “Book a nurse” and the backend receiving the request?</p></div>
+<div class="card concept"><h3>2. HTTP and the web</h3><p>Learn requests, responses, methods, status codes, headers, cookies and HTTPS. This is the language your browser and API commonly use.</p><p><b>Ask:</b> How does the browser know whether a booking succeeded or failed?</p><p><a href="https://www.youtube.com/playlist?list=PLQnljOFTspQU6zO0drAYHFtkkyfNJw1IO" target="_blank" rel="noopener">Hussein Nasser — HTTP playlist ↗</a></p></div>
+<div class="card concept"><h3>3. Web servers and application frameworks</h3><p>Separate the web server's job from your application code and framework. Understand where routing, validation and business logic live.</p><p><b>Ask:</b> What does FastAPI do, and what does the server/runtime do?</p></div>
+<div class="card concept"><h3>4. Data formats</h3><p>Understand why clients and servers need a shared representation such as JSON. Know that Protobuf exists, but prioritise JSON for now.</p><p><b>Ask:</b> What data does the booking API send back to the browser?</p></div>
+</div>
+<div class="topic"><span class="lvl b">Phase 2</span><h3>Understand where product data lives</h3></div>
+<div class="grid">
+<div class="card concept teal"><h3>5. Relational databases vs NoSQL</h3><p>Learn what tables, rows, documents, keys and relationships represent. Focus on choosing a data model that protects business rules—not on memorising database brands.</p><p><b>Ask:</b> Why are Patient, Booking, Visit and Payment separate concepts?</p></div>
+<div class="card concept teal"><h3>6. ACID and transactions</h3><p>Understand why a group of database changes may need to succeed or fail together. Connect this to two people trying to book the same nurse slot.</p><p><b>Ask:</b> How do we prevent two confirmed bookings for one nurse at the same time?</p></div>
+<div class="card concept teal"><h3>7. Database engineering foundations</h3><p>Continue with schema design, constraints, indexes, query performance, migrations and backups. You do not need to become a DBA; you need to understand the consequences of the design.</p><p><a href="https://www.youtube.com/playlist?list=PLQnljOFTspQXjD0HOzN7P2tgzu7scWpl2" target="_blank" rel="noopener">Hussein Nasser — Database Engineering playlist ↗</a></p></div>
+</div>
+<div class="topic"><span class="lvl b">Phase 3</span><h3>Understand how systems handle traffic and background work</h3></div>
+<div class="grid">
+<div class="card concept purple"><h3>8. Proxies and reverse proxies</h3><p>Learn why a request may pass through an intermediary before reaching your application, and what that intermediary can protect or control.</p></div>
+<div class="card concept purple"><h3>9. Load balancing</h3><p>Understand why traffic may be distributed across multiple application instances, and what happens when one instance becomes unhealthy.</p><p><a href="https://www.youtube.com/playlist?list=PLQnljOFTspQVMeBmWI2AhxULWEeo7AaMC" target="_blank" rel="noopener">Hussein Nasser — Load Balancing & Proxies playlist ↗</a></p></div>
+<div class="card concept purple"><h3>10. Caching</h3><p>Understand when keeping a temporary copy makes a system faster, and the trade-off: cached information can become stale.</p><p><b>Ask:</b> Which data can be cached, and which availability or payment data must be checked live?</p></div>
+<div class="card concept purple"><h3>11. Message queues and Pub/Sub</h3><p>Learn why slow or independent tasks—like sending reminders—should not necessarily hold up the booking response. Understand the basics of queues, events and retries.</p><p><b>Ask:</b> If the SMS provider is down, should the patient’s booking fail?</p></div>
+</div>
+<div class="topic"><span class="lvl b">Phase 4</span><h3>Understand the security boundary</h3></div>
+<div class="grid">
+<div class="card concept red"><h3>12. TLS, encryption and network security</h3><p>Know what HTTPS protects, why secrets must not be exposed, and why a service should not trust every incoming request.</p><p><b>Ask:</b> How do we protect patient information while it travels between browser and backend?</p></div>
+</div>
+<div class="callout warning"><b>Do not get stuck in the weeds yet:</b> Deep TCP internals, QUIC, WebSockets, gRPC, Protobuf internals, Linux networking and advanced cache algorithms can wait. Return when a product decision actually requires them.</div>
+<div class="sectionhead"><h2>What to watch after the beginner playlist</h2><p>These are reference courses for the next stage. Don't start all of them at once.</p></div>
+<div class="grid">
+<div class="card"><h3>Software Architecture</h3><p>Use after you understand requests, APIs, databases and queues. Focus on component boundaries, trade-offs and system structure.</p><a href="https://www.youtube.com/playlist?list=PLQnljOFTspQXNP6mQchJVP3S-3oKGEuw9" target="_blank" rel="noopener">Open playlist ↗</a></div>
+<div class="card"><h3>Backend Engineering (Intermediate)</h3><p>Return to this when the beginner concepts feel familiar and you want deeper implementation and design trade-offs.</p><a href="https://www.youtube.com/playlist?list=PLQnljOFTspQWGuRmwojJ6LiV0ejm6eOcs" target="_blank" rel="noopener">Open playlist ↗</a></div>
+<div class="card"><h3>Backend Engineering (Advanced)</h3><p>Not required at the start. Save for deeper distributed-systems and backend topics when your project needs them.</p><a href="https://www.youtube.com/playlist?list=PLQnljOFTspQUybacGRk1b_p13dgI-SmcZ" target="_blank" rel="noopener">Open playlist ↗</a></div>
+<div class="card"><h3>PostgreSQL</h3><p>Use as a focused supplement when learning relational data, transactions, constraints and indexes.</p><a href="https://www.youtube.com/playlist?list=PLQnljOFTspQWGrOqslniFlRcwxyY94cjj" target="_blank" rel="noopener">Open playlist ↗</a></div>
+</div>
+<div class="sectionhead"><h2>Make every video useful: the CareAtHome exercise</h2><p>After each topic, answer one question in your own words. The point is to build a connected mental model, not collect watch time.</p></div>
+<div class="checklist card" data-checkgroup="video-roadmap">
+<label><input type="checkbox"><span>I can trace a patient’s “Book” action from browser to backend.</span></label>
+<label><input type="checkbox"><span>I can explain what HTTP request and response mean in that flow.</span></label>
+<label><input type="checkbox"><span>I can explain why the backend—not the browser—enforces booking rules.</span></label>
+<label><input type="checkbox"><span>I can explain why Booking and Visit are different records.</span></label>
+<label><input type="checkbox"><span>I can explain how a transaction prevents conflicting bookings.</span></label>
+<label><input type="checkbox"><span>I can explain what a load balancer does in plain language.</span></label>
+<label><input type="checkbox"><span>I can explain why reminders can be sent asynchronously.</span></label>
+<label><input type="checkbox"><span>I can explain what happens if payment succeeds but the app times out.</span></label>
+<label><input type="checkbox"><span>I can identify the patient data that must be protected.</span></label>
+</div>
+<div class="callout good"><b>Your target after this course:</b> Be able to draw the request path, explain where data is stored, identify the important failure cases and ask engineers informed questions. You are not expected to implement TCP, operate a database cluster or configure production networking yourself.</div>
 </section>
 
 <section id="resources" class="section">
