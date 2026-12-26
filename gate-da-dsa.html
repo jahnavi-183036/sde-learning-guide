@@ -361,7 +361,7 @@ function chooseFinal(i,type){if(state.finalChecked)return;if(type==='MSQ')state.
 function checkFinal(){if(!state.finalSelected.length){alert('Select an answer first.');return}state.finalChecked=true;let q=state.finalQs[state.finalIndex];if(q.a.length===state.finalSelected.length&&q.a.every(x=>state.finalSelected.includes(x)))state.finalScore++;render()}
 function nextFinal(){state.finalIndex++;state.finalSelected=[];state.finalChecked=false;render()}
 function restartFinal(){state.finalQs=[];state.finalIndex=0;state.finalScore=0;render()}
-function render(){updateProgress();let v=$('#view');if(state.topic){let t=topics.find(x=>x.id===state.topic);v.innerHTML=lesson(t);return}if(state.view==='home')v.innerHTML=home();else if(state.view==='data'||state.view==='algo')v.innerHTML=groupView(state.view);else v.innerHTML=finalView()}
+function render(){updateProgress();let v=$('#view');if(state.topic){let t=topics.find(x=>x.id===state.topic);v.innerHTML=lesson(t);const traceId=traceBank[t.id]?t.id:(t.id==='graphs'?'bfsdfs':null);if(traceId)renderTrace(traceId);return}if(state.view==='home')v.innerHTML=home();else if(state.view==='data'||state.view==='algo')v.innerHTML=groupView(state.view);else v.innerHTML=finalView()}
 render();
 </script>
 </body></html>
