@@ -260,7 +260,7 @@ const hardQuestionBank={
 arrays:[
 {type:'MCQ',q:'An array A[0..n−1] is stored contiguously. A program reads A[0], A[4], A[8], ... while the index is less than n. What is the tight time complexity?',o:['Θ(1)','Θ(log n)','Θ(n)','Θ(n²)'],a:[2],why:'The loop advances by a constant stride of 4, so it executes about n/4 times: Θ(n).'},
 {type:'MSQ',q:'A dynamic array currently has capacity 16 and size 16. It doubles capacity when full. Which statements are true for appending n items starting from an empty array?',o:['A single append can cost Θ(n)','The total number of copied existing elements over n appends is O(n)','Every append has worst-case O(1) cost','The amortized append cost is O(1)'],a:[0,1,3],why:'A resize copies all current elements, so an individual append can be linear. Across geometric growth, copied counts form a geometric series O(n), giving O(1) amortized cost.'},
-{type:'MCQ',q:'A row-major 2D array has 100 columns and element size 4 bytes. If base address is 1000 and indexing starts at 0, what is the address of A[3][5]?',o:['1220','1420','1224','1400'],a:[1],why:'Offset=(3×100+5)×4=1220 bytes; address=1000+1220=2220. Correction: the matching option must be 2220.'},
+{type:'MCQ',q:'A row-major 2D array has 100 columns and element size 4 bytes. If base address is 1000 and indexing starts at 0, what is the address of A[3][5]?',o:['1220','2220','1224','1400'],a:[1],why:'Offset=(3×100+5)×4=1220 bytes; address=1000+1220=2220.'},
 {type:'MCQ',q:'An algorithm performs n²+3n comparisons and uses 7n+20 extra memory cells. Which pair gives its tight asymptotic time and auxiliary-space bounds?',o:['Θ(n), Θ(n)','Θ(n²), Θ(n)','Θ(n²), Θ(n²)','Θ(n³), Θ(1)'],a:[1],why:'The dominant time term is n²; the dominant auxiliary-space term is n.'}
 ],
 stacks:[
@@ -272,7 +272,7 @@ stacks:[
 queues:[
 {type:'MCQ',q:'A circular queue of capacity 7 uses front and rear indices with one slot deliberately left empty to distinguish full from empty. What is the maximum number of stored elements?',o:['5','6','7','8'],a:[1],why:'One slot is reserved, so usable capacity is 7−1=6.'},
 {type:'MSQ',q:'A BFS implementation marks a vertex visited only when it is dequeued, not when it is enqueued. Which problems can occur in a graph with converging paths?',o:['A vertex may be enqueued multiple times','The traversal may still eventually visit all reachable vertices','The shortest-distance guarantee necessarily fails in every graph','The queue may contain duplicate copies of a vertex'],a:[0,1,3],why:'Different predecessors can enqueue the same not-yet-dequeued vertex. With duplicate handling it can still complete, but it wastes work; shortest distances are not automatically wrong in every graph.'},
-{type:'MCQ',q:'A circular queue has capacity 8, front=6 and rear=2, where rear points to the next insertion slot. How many elements are present?',o:['3','4','5','6'],a:[2],why:'Count from front 6 to rear 2 modulo 8: (2−6+8) mod 8 = 4. Correct count is 4.'}
+{type:'MCQ',q:'A circular queue has capacity 8, front=6 and rear=2, where rear points to the next insertion slot. How many elements are present?',o:['3','4','5','6'],a:[1],why:'Count from front 6 to rear 2 modulo 8: (2−6+8) mod 8 = 4.'}
 ],
 linked:[
 {type:'MCQ',q:'In a singly linked list, only a pointer to the head is available. What is the worst-case time to delete the last node?',o:['Θ(1)','Θ(log n)','Θ(n)','Θ(n log n)'],a:[2],why:'You must traverse to the penultimate node to update its next pointer.'},
@@ -343,7 +343,7 @@ mst:[
 {type:'MCQ',q:'A connected undirected graph has 9 vertices. How many edges does every spanning tree contain?',o:['8','9','10','36'],a:[0],why:'Every tree on V vertices has exactly V−1 edges.'},
 {type:'MSQ',q:'Which statements about a minimum spanning tree are true for a connected, undirected, weighted graph?',o:['It contains every vertex','It has exactly V−1 edges','It contains no cycle','It is necessarily the unique spanning tree'],a:[0,1,2],why:'An MST is a spanning tree, hence connected, acyclic and has V−1 edges. Multiple MSTs can exist when weights tie.'},
 {type:'MCQ',q:'Kruskal considers edges in nondecreasing weight order. An edge is skipped when:',o:['It is the heaviest edge in the graph','Its endpoints are already in the same component','Its endpoints have different degrees','It touches the current smallest vertex'],a:[1],why:'Joining vertices already connected would create a cycle.'},
-{type:'MCQ',q:'A graph has two connected components before running Kruskal. How many edges will a minimum spanning forest contain if the components have 5 and 4 vertices?',o:['7','8','9','20'],a:[1],why:'A spanning forest has (5−1)+(4−1)=7 edges. Correction: the correct count is 7; options must include 7.'}
+{type:'MCQ',q:'A graph has two connected components before running Kruskal. How many edges will a minimum spanning forest contain if the components have 5 and 4 vertices?',o:['7','8','9','20'],a:[0],why:'A spanning forest has (5−1)+(4−1)=7 edges.'}
 ],
 topo:[
 {type:'MCQ',q:'A DAG has edges A→C, B→C, C→D. Which is a valid topological order?',o:['C,A,B,D','A,B,C,D','D,A,B,C','A,C,D,B'],a:[1],why:'A and B must precede C, and C must precede D.'},
