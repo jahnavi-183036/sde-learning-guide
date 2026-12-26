@@ -95,7 +95,7 @@ const topics = [
 {type:'MSQ',q:'Which statements about arrays are correct?',o:['Unsorted search may require examining every element','Updating a known index is O(1)','Inserting at the front of a contiguous array can require Θ(n) shifts','A[3] means the fourth element under zero-based indexing'],a:[0,1,2,3],why:'All four statements are true. Zero-based indexing makes index 3 refer to the fourth element.'},
 {type:'MCQ',q:'For A=[4,9,2,7], inserting 5 at index 1 by shifting elements requires how many existing elements to move?',o:['1','2','3','4'],a:[2],why:'The elements 9, 2 and 7 shift one position right. The element 4 stays in place.'},
 {type:'MCQ',q:'Which statement best distinguishes O(n) from Θ(n)?',o:['They always mean exactly the same thing','O(n) is an upper bound; Θ(n) is a tight asymptotic bound','Θ(n) is only used for recursive algorithms','O(n) describes memory, Θ(n) describes time'],a:[1],why:'Big-O gives an asymptotic upper bound. Theta gives both upper and lower bounds up to constant factors.'}
-]}
+]},
 {id:'stacks',name:'Stacks',group:'data',emoji:'📚',color:'#f0eaff',desc:'LIFO behaviour, push/pop traces and stack applications.',sections:[
 ['The mental model','A stack is a Last-In, First-Out (LIFO) structure. The most recently inserted item is the first one removed. Think of a pile of plates.'],
 ['Core operations','push(x) inserts at the top; pop() removes and returns the top; peek() reads the top without removing it. Each is O(1) in a standard implementation.'],
@@ -528,7 +528,7 @@ for(const t of topics){t.quiz=t.quiz.concat(coverageQuestions[t.id]||[]);}
 
 
 
-const state={view:'home',topic:null,q:0,selected:[],checked:false,feedback:false,finalQs:[],finalIndex:0,finalScore:0};
+const state={view:'home',topic:null,q:0,selected:[],checked:false,feedback:false,finalQs:[],finalIndex:0,finalScore:0,finalSelected:[],finalChecked:false};
 const progress=JSON.parse(localStorage.getItem('dalab-progress')||'{}');
 const $=s=>document.querySelector(s);
 function save(){localStorage.setItem('dalab-progress',JSON.stringify(progress));updateProgress()}
