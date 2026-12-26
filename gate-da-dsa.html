@@ -66,7 +66,7 @@ main{min-width:0;padding:28px clamp(18px,4vw,54px) 70px;max-width:1500px;width:1
   <button class="nav" data-view="final"><span class="ico">🏁</span>Final challenge</button>
  </div>
  <div class="side-label">Your progress</div>
- <div class="side-progress"><div style="display:flex;justify-content:space-between"><b style="font-size:12px">Learning path</b><small id="sidePct">0%</small></div><div class="track"><span id="sideBar"></span></div><small id="sideCount">0 of 18 topics completed</small></div>
+ <div class="side-progress"><div style="display:flex;justify-content:space-between"><b style="font-size:12px">Learning path</b><small id="sidePct">0%</small></div><div class="track"><span id="sideBar"></span></div><small id="sideCount">0 of 20 topics completed</small></div>
 </aside>
 <main>
  <div class="topbar"><div class="crumb">GATE 2027 <span style="padding:0 7px;color:#c0c5d0">/</span> Data Structures & Algorithms</div><div class="top-actions"><span class="pill">✨ DA-only track</span><span class="pill" id="streak">0 completed</span></div></div>
@@ -235,7 +235,7 @@ const topics = [
 {type:'MCQ',q:'A BST contains 8, 3, 10, 1, 6, 14, 4, 7, 13 inserted in that order. What is the inorder successor of 6?',o:['3','4','7','8'],a:[2],why:'Node 6 has a right subtree rooted at 7; its minimum is 7.'},
 {type:'MSQ',q:'Which statements about BST insertion order are correct?',o:['The first inserted key becomes root','The same key set can produce different shapes','Sorted insertion into an ordinary BST produces a chain','The tree automatically balances after every insertion'],a:[0,1,2],why:'Insertion order determines shape. Sorted input creates a degenerate chain; an ordinary BST does not rebalance.'},
 {type:'MCQ',q:'A node to be deleted has exactly one child. What pointer change removes it while preserving its subtree?',o:['Set the parent link to NULL in all cases','Connect the parent link directly to the only child','Swap it with the root','Delete its child too'],a:[1],why:'The only child takes the deleted node’s place in the parent link, preserving all descendants.'}
- ]},{id:'heaps',name:'Heaps & priority queues',group:'data',emoji:'⛰️',color:'#e8f7ff',desc:'Complete-tree shape, heap invariants, array indices, heap operations and heapsort.',sections:[
+ ]},{id:'heaps',name:'Heaps & priority queues',group:'data',emoji:'⛰️',color:'#e8f7ff',desc:'Supporting extension: complete-tree shape, heap invariants, priority queues and heapsort. Not a separately named core GATE DA syllabus item.',sections:[
 ['Heap: two independent rules','A binary heap is a complete binary tree plus a heap-order property. Complete means all levels are full except possibly the last, which is filled left to right. In a min-heap each parent is ≤ its children; in a max-heap each parent is ≥ its children. Shape and order are separate requirements.'],
 ['What heap order does not say','A min-heap guarantees the root is a minimum, but it does not sort every level. Siblings need not be ordered, and a node in the left subtree need not be smaller than every node in the right subtree. A heap is not a BST.'],
 ['Array representation: zero-based','For index i, left child = 2i+1, right child = 2i+2, and parent = floor((i−1)/2) for i>0. A node is internal exactly when it has at least one child; in a zero-based n-element heap, internal indices are 0 through floor(n/2)-1.'],
