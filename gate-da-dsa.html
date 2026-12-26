@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DA Lab — Data Structures & Algorithms</title>
+<style>
+:root{--ink:#17223b;--muted:#66728a;--paper:#f7f8fc;--line:#e8eaf2;--purple:#7457f5;--pink:#ff6fae;--teal:#20b9a6;--yellow:#ffc857;--blue:#5a9cff;--shadow:0 14px 38px #24345b12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:270px 1fr}
+aside{background:#fff;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 23px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;color:white;font-weight:900;font-size:19px;box-shadow:0 7px 18px #7457f544}
+.brand b{display:block;font-size:16px;letter-spacing:-.3px}.brand small{color:var(--muted);font-size:11px}
+.side-label{margin:16px 9px 8px;color:#9aa2b4;font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.nav{width:100%;border:0;background:transparent;text-align:left;padding:10px 11px;border-radius:11px;color:#526079;display:flex;gap:10px;align-items:center;margin:2px 0;font-size:13px}
+.nav:hover,.nav.active{background:#f0edff;color:#583fe0;font-weight:750}.nav .ico{width:22px;text-align:center;font-size:16px}
+.side-progress{margin:22px 5px 5px;padding:14px;background:#f7f5ff;border-radius:15px}.side-progress small{color:var(--muted)}.track{height:7px;background:#e6e2fa;border-radius:20px;overflow:hidden;margin-top:9px}.track span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0%;transition:.3s}
+main{min-width:0;padding:28px clamp(18px,4vw,54px) 70px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);border-radius:30px;background:#fff;padding:8px 12px;font-size:12px;color:#5d6880}
+.hero{background:linear-gradient(115deg,#6548ec,#8e6cf7 55%,#f07eae);color:#fff;border-radius:25px;padding:30px clamp(20px,4vw,42px);position:relative;overflow:hidden;box-shadow:0 18px 40px #7457f533}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:40px solid #ffffff18;border-radius:50%;right:8%;top:-105px}.hero .eyebrow{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;opacity:.8}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-1.5px;margin:9px 0 12px;max-width:680px}.hero p{max-width:640px;color:#f0ebff;margin:0 0 20px}.hero-stats{display:flex;gap:22px;flex-wrap:wrap}.hero-stats b{font-size:20px;display:block}.hero-stats span{font-size:11px;opacity:.8}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 14px}.section-head h2{font-size:21px;letter-spacing:-.6px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.metric{display:flex;align-items:center;gap:12px}.metric-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px}.metric b{font-size:22px;display:block;line-height:1.2}.metric small{color:var(--muted);font-size:11px}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.topic{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);transition:.18s;cursor:pointer}.topic:hover{transform:translateY(-3px);box-shadow:0 18px 35px #24345b18}.topic-top{display:flex;justify-content:space-between;align-items:center}.topic-emoji{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:19px}.tag{font-size:10px;font-weight:800;letter-spacing:.4px;padding:5px 8px;border-radius:20px;background:#f2f0ff;color:#654ce5}.topic h3{margin:13px 0 5px;font-size:16px}.topic p{color:var(--muted);font-size:12px;min-height:38px;margin:0 0 12px}.topic-foot{display:flex;justify-content:space-between;align-items:center;color:#8791a6;font-size:11px}.mini-track{height:5px;background:#edf0f5;border-radius:10px;margin-top:12px;overflow:hidden}.mini-track span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#81d8bd)}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}.lesson-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)}.lesson-card h1{font-size:30px;letter-spacing:-1px;margin:4px 0 7px}.lesson-card h2{font-size:19px;margin:24px 0 9px}.lesson-card h3{font-size:15px;margin:17px 0 6px}.lesson-card p,.lesson-card li{color:#4f5b73}.lesson-card ul{padding-left:20px}.callout{padding:14px 16px;border-radius:13px;background:#f2f0ff;border-left:4px solid var(--purple);margin:15px 0;color:#493d86}.callout.teal{background:#eafaf6;border-color:var(--teal);color:#17685f}.code{white-space:pre-wrap;background:#17223b;color:#e6edff;padding:15px 17px;border-radius:13px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;margin:12px 0}.formula{font-weight:800;color:#563de0;background:#f4f1ff;padding:3px 7px;border-radius:7px}
+.aside-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px}.aside-card h3{font-size:13px;margin:0 0 12px}.outline{display:flex;flex-direction:column;gap:9px}.outline button{border:0;background:none;text-align:left;color:#69758c;font-size:12px;padding:0}.outline button:hover{color:var(--purple)}
+.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--purple);color:white;font-weight:750;font-size:12px;box-shadow:0 6px 15px #7457f533}.btn:hover{filter:brightness(1.05)}.btn.secondary{background:#f0edff;color:#6049dc;box-shadow:none}.btn.ghost{background:#fff;color:#59647b;border:1px solid var(--line);box-shadow:none}
+.quiz{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.quiz-head h2{margin:0;font-size:19px}.qtype{font-size:10px;padding:5px 8px;border-radius:20px;background:#eafaf6;color:#178575;font-weight:800}.question{font-size:15px;font-weight:750;margin:18px 0 13px}.option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;font-size:13px}.option:hover{border-color:#b9adff;background:#faf9ff}.option input{margin-top:3px;accent-color:var(--purple)}.option.correct{border-color:#43c5a5;background:#effbf7}.option.wrong{border-color:#ff8ba8;background:#fff3f6}.feedback{padding:12px;border-radius:12px;margin:12px 0;font-size:13px}.feedback.good{background:#eafaf5;color:#176b5d}.feedback.bad{background:#fff2f5;color:#9b3654}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.search{border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:white;min-width:180px;outline:none}.search:focus{border-color:#aa9aff}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}.complete{background:linear-gradient(120deg,#e8fbf5,#f2efff);padding:22px;border-radius:17px;margin:16px 0}.complete h2{margin:0 0 5px}
+.footer-note{color:#8b94a7;font-size:11px;margin-top:25px}
+@media(max-width:1050px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,1fr)}.content{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:2px 4px 10px}.side-label,.side-progress{display:none}.nav-wrap{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;width:auto;padding:8px 10px}.nav .ico{display:none}main{padding:18px 14px 50px}.topbar{margin-bottom:15px}.topic-grid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.content{grid-template-columns:1fr}.lesson-aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}.aside-card{margin:0}}
+@media(max-width:480px){.topic-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero{padding:23px 20px}.hero-stats{gap:14px}.lesson-aside{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">DA</div><div><b>DA Lab</b><small>GATE · Learn by solving</small></div></div>
+ <div class="nav-wrap">
+  <button class="nav active" data-view="home"><span class="ico">⌂</span>Overview</button>
+  <button class="nav" data-view="data"><span class="ico">▦</span>Data structures</button>
+  <button class="nav" data-view="algo"><span class="ico">⌘</span>Algorithms</button>
+  <button class="nav" data-view="final"><span class="ico">🏁</span>Final challenge</button>
+ </div>
+ <div class="side-label">Your progress</div>
+ <div class="side-progress"><div style="display:flex;justify-content:space-between"><b style="font-size:12px">Learning path</b><small id="sidePct">0%</small></div><div class="track"><span id="sideBar"></span></div><small id="sideCount">0 of 18 topics completed</small></div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb">GATE 2027 <span style="padding:0 7px;color:#c0c5d0">/</span> Data Structures & Algorithms</div><div class="top-actions"><span class="pill">✨ DA-only track</span><span class="pill" id="streak">0 completed</span></div></div>
+ <div id="view"></div>
+</main>
+</div>
+<script>
+const topics = [
+{id:'arrays',name:'Arrays & complexity',group:'data',emoji:'🧩',color:'#fff2d8',desc:'Indexing, traversal, memory intuition and operation costs.',sections:[
+['The mental model','An array stores a sequence of values in indexed positions. In the usual RAM model, reading or updating A[i] takes constant time because the address is computed directly.'],
+['What to remember','Access: O(1). Searching an unsorted array: O(n). Inserting or deleting in the middle: O(n), because elements may need to shift. Traversing n elements: O(n).'],
+['Example','For A = [4, 9, 2, 7], A[2] is 2 when indexing starts at zero. Inserting 5 at index 1 requires shifting 9, 2 and 7 one position right.'],
+['Exam lens','Do not confuse access with search. Direct access by a known index is constant time; finding a value without extra structure is linear time.']
+],code:'A = [4, 9, 2, 7]\\nprint(A[2])       # 2\\nA.insert(1, 5)    # shifts later elements',quiz:[
+{type:'MCQ',q:'What is the time complexity of accessing A[i] when the index is already known?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:[0],why:'The address is computed directly from the base address and index.'},
+{type:'MCQ',q:'Inserting an element at the beginning of a contiguous array of n elements generally takes:',o:['O(1)','O(log n)','O(n)','O(n²)'],a:[2],why:'Existing elements must shift one position to make room.'}
+]},
+{id:'stacks',name:'Stacks',group:'data',emoji:'📚',color:'#f0eaff',desc:'LIFO behaviour, push/pop traces and stack applications.',sections:[
+['The mental model','A stack is a Last-In, First-Out (LIFO) structure. The most recently inserted item is the first one removed. Think of a pile of plates.'],
+['Core operations','push(x) inserts at the top; pop() removes and returns the top; peek() reads the top without removing it. Each is O(1) in a standard implementation.'],
+['Trace it','Push 4, then 7, then 2. The stack from bottom to top is [4, 7, 2]. Two pops return 2 and then 7.'],
+['Where it appears','Function calls and recursion, expression evaluation, undo operations, depth-first search, and syntax parsing.']
+],code:'S = []\\nS.append(4)       # push\\nS.append(7)\\nx = S.pop()       # x = 7',quiz:[
+{type:'NAT',q:'Start with an empty stack. Push 3, push 8, pop, push 5, pop. What value remains at the top?',o:['3','5','8','Empty'],a:[0],why:'Pop removes 8; then push 5 and pop removes 5. The remaining top is 3.'},
+{type:'MSQ',q:'Which operations are normally O(1) on a stack implemented with a dynamic array (amortized for push)?',o:['Push','Pop','Find the minimum without augmentation','Read the top'],a:[0,1,3],why:'Push, pop and peek/top are constant-time operations. Finding an arbitrary minimum is not inherently O(1).'}
+]},
+{id:'queues',name:'Queues',group:'data',emoji:'🚶',color:'#e7f8ff',desc:'FIFO order, enqueue/dequeue and circular queues.',sections:[
+['The mental model','A queue is First-In, First-Out (FIFO). The first item inserted is the first item removed, like a line of people.'],
+['Operations','enqueue(x) adds at the rear; dequeue() removes from the front; front() inspects the next item. With a suitable implementation these operations are O(1).'],
+['Circular queue','A circular array reuses freed positions by wrapping indices around with modulo capacity. This avoids shifting all elements after each dequeue.'],
+['Common trap','A simple array implementation that shifts all remaining elements on dequeue costs O(n). A linked or circular-buffer implementation can make it O(1).']
+],code:'from collections import deque\\nQ = deque()\\nQ.append(10)       # enqueue\\nQ.append(20)\\nx = Q.popleft()    # dequeue: 10',quiz:[
+{type:'MCQ',q:'A queue follows which ordering principle?',o:['LIFO','FIFO','Smallest-first','Random order'],a:[1],why:'The earliest inserted element is removed first.'},
+{type:'MCQ',q:'Which data structure is most directly used by breadth-first search?',o:['Stack','Queue','Heap','Hash table'],a:[1],why:'BFS explores vertices in layers using a FIFO queue.'}
+]},
+{id:'linked',name:'Linked lists',group:'data',emoji:'🔗',color:'#e9f8ed',desc:'Nodes, pointers, traversal and insertion/deletion trade-offs.',sections:[
+['The mental model','A linked list is a sequence of nodes. Each node stores a value and a link to the next node. Nodes need not occupy adjacent memory locations.'],
+['Operations','Accessing the kth node requires traversal: O(n). Inserting or deleting after a known node is O(1), assuming the relevant pointer is available. Searching by value is O(n).'],
+['Variants','Singly linked lists point forward. Doubly linked lists keep next and previous links. Circular lists connect the tail back to the head.'],
+['Trade-off','Linked lists support local pointer updates without shifting a block of elements, but they do not provide O(1) random access like arrays.']
+],code:'class Node:\\n    def __init__(self, value, next=None):\\n        self.value = value\\n        self.next = next\\n\\n# 10 -> 20 -> 30',quiz:[
+{type:'MCQ',q:'What is the time complexity of accessing the  kth element in a singly linked list from its head?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:[2],why:'The list must be traversed node by node from the head.'},
+{type:'MSQ',q:'Which statements about linked lists are true?',o:['Nodes need not be contiguous in memory','Random access by index is O(1)','Insertion after a known node can be O(1)','Searching by value is generally O(n)'],a:[0,2,3],why:'Linked lists trade direct indexing for flexible node linking.'}
+]},
+{id:'trees',name:'Trees & traversals',group:'data',emoji:'🌳',color:'#f1edff',desc:'Root, leaves, height, binary trees and traversal orders.',sections:[
+['The mental model','A tree is a connected, acyclic hierarchical structure. The top node is the root; nodes with no children are leaves. A binary tree has at most two children per node.'],
+['Traversals','Preorder visits root-left-right. Inorder visits left-root-right. Postorder visits left-right-root. Level-order visits breadth-first, level by level.'],
+['Height intuition','The height of a node is the number of edges on its longest downward path to a leaf. Be careful: some conventions count nodes rather than edges; follow the question’s definition.'],
+['Why it matters','Tree traversals, recursive structure, expression trees, and the relationship between tree height and operation cost are common problem-solving patterns.']
+],code:'preorder(node):\\n    if node is None: return\\n    visit(node)\\n    preorder(node.left)\\n    preorder(node.right)',quiz:[
+{type:'MCQ',q:'Which traversal visits the root between the left and right subtrees?',o:['Preorder','Inorder','Postorder','Level order'],a:[1],why:'Inorder is left subtree, root, right subtree.'},
+{type:'MCQ',q:'A binary tree node can have at most how many children?',o:['1','2','3','Any number'],a:[1],why:'That is the defining constraint of a binary tree.'}
+]},
+{id:'bst',name:'Binary search trees',group:'data',emoji:'🌱',color:'#fff2df',desc:'Ordering invariant, search paths and shape-dependent complexity.',sections:[
+['The invariant','For each node in a Binary Search Tree (BST), keys in its left subtree are smaller and keys in its right subtree are larger (assuming distinct keys).'],
+['Search','Compare the target with the current node. Move left if smaller, right if larger. The number of steps depends on the tree height h: O(h).'],
+['Balanced vs skewed','A balanced BST has height O(log n), so search/insert/delete are O(log n). A skewed BST can have height O(n), making operations O(n).'],
+['Exam lens','Do not assume every BST is balanced. The BST property guarantees ordering, not a particular height.']
+],code:'search(root, x):\\n    while root is not None:\\n        if x == root.key: return root\\n        if x < root.key: root = root.left\\n        else: root = root.right\\n    return None',quiz:[
+{type:'MCQ',q:'The worst-case search time in an ordinary, unbalanced BST with n nodes is:',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:[2],why:'A skewed BST behaves like a linked list.'},
+{type:'MCQ',q:'Which sequence of keys is visited when searching for 12 in a BST with root 10, right child 15, and 12 as the left child of 15?',o:['10 → 15 → 12','10 → 12 → 15','15 → 10 → 12','12 → 10 → 15'],a:[0],why:'12 is greater than 10, then less than 15.'}
+]},
+{id:'heaps',name:'Heaps & priority queues',group:'data',emoji:'⛰️',color:'#e8f7ff',desc:'Complete binary trees, heap order and efficient min/max access.',sections:[
+['The mental model','A binary heap is a complete binary tree satisfying a heap-order property. In a min-heap, each parent is no larger than its children; in a max-heap, each parent is no smaller.'],
+['Array representation','With 0-based indexing, the children of index i are 2i+1 and 2i+2; the parent is floor((i−1)/2) for i>0.'],
+['Operation costs','Peek at min/max: O(1). Insert: O(log n). Extract min/max: O(log n). Building a heap bottom-up: O(n).'],
+['Important distinction','A heap is not a BST. It only guarantees parent-child ordering, not sorted order across siblings or subtrees.']
+],code:'parent(i) = (i - 1) // 2\\nleft(i)   = 2*i + 1\\nright(i)  = 2*i + 2',quiz:[
+{type:'MCQ',q:'In a 0-indexed heap, the left child of the node at index i is at:',o:['2i','2i + 1','2i + 2','(i−1)/2'],a:[1],why:'For zero-based indexing, left=2i+1 and right=2i+2.'},
+{type:'MCQ',q:'What is the time complexity of extracting the minimum from a min-heap?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:[1],why:'After removing the root, heapify moves an element along a root-to-leaf path.'}
+]},
+{id:'hash',name:'Hash tables & hashing',group:'data',emoji:'#️⃣',color:'#ffedf5',desc:'Hash functions, collisions, probing and load factor.',sections:[
+['The mental model','A hash function maps a key to a table index. A good hash table aims for fast insert, search and delete operations, typically O(1) expected time under suitable assumptions.'],
+['Collisions','A collision occurs when distinct keys map to the same slot. Separate chaining stores multiple keys in a bucket; open addressing searches for another slot.'],
+['Linear probing','On collision, check the next slot, wrapping around at the table end. With table size m, a common probe sequence is (h(k)+i) mod m.'],
+['Load factor','The load factor α = number of stored keys / table capacity. As the table becomes crowded, collisions and probe lengths tend to increase.']
+],code:'index = h(key)\\nwhile table[index] is occupied:\\n    index = (index + 1) % capacity\\ntable[index] = key',quiz:[
+{type:'MCQ',q:'A hash table has 10 slots. A key hashes to slot 8 and linear probing is used. If slots 8 and 9 are occupied, which slot is checked next?',o:['0','1','7','10'],a:[0],why:'Linear probing wraps around modulo the table size: (8+2) mod 10 = 0.'},
+{type:'MCQ',q:'The load factor of a hash table is:',o:['table size / number of keys','number of keys / table size','number of collisions / table size','number of empty slots / number of keys'],a:[1],why:'α is the ratio of stored elements to table capacity.'}
+]},
+{id:'graphs',name:'Graphs & representations',group:'data',emoji:'🕸️',color:'#e8f8f4',desc:'Vertices, edges, directedness and adjacency structures.',sections:[
+['The mental model','A graph G=(V,E) consists of vertices (nodes) and edges (connections). It can be directed or undirected, weighted or unweighted.'],
+['Representations','An adjacency matrix uses O(V²) space and gives O(1) edge lookup. An adjacency list uses O(V+E) space and is efficient for sparse graphs.'],
+['Degree','In an undirected graph, degree counts incident edges. In a directed graph, distinguish indegree (incoming) and outdegree (outgoing).'],
+['Exam lens','Check whether a graph is directed, weighted, connected and cyclic before choosing an algorithm. Those properties affect correctness.']
+],code:'# adjacency list\\ngraph = {\\n  0: [1, 2],\\n  1: [0, 3],\\n  2: [0],\\n  3: [1]\\n}',quiz:[
+{type:'MCQ',q:'Which representation uses O(V+E) space?',o:['Adjacency matrix','Adjacency list','Incidence matrix always O(V)','A sorted edge list always O(V)'],a:[1],why:'An adjacency list stores the vertices and their incident edges.'},
+{type:'MCQ',q:'For a directed graph, indegree of a vertex counts:',o:['Outgoing edges','Incoming edges','All vertices reachable from it','Self-loops only'],a:[1],why:'Indegree counts edges entering the vertex.'}
+]},
+{id:'complexity',name:'Asymptotic analysis',group:'algo',emoji:'📈',color:'#e9efff',desc:'Big-O, Θ, Ω and growth-rate comparisons.',sections:[
+['Why analyse?','Time complexity describes how resource use grows with input size n. It abstracts away machine-specific timing and focuses on growth.'],
+['Three notations','O(g(n)) is an asymptotic upper bound; Ω(g(n)) is a lower bound; Θ(g(n)) is a tight bound when both apply.'],
+['Growth ladder','For large n: 1 < log n < n < n log n < n² < n³ < 2ⁿ < n!. Constants and lower-order terms do not change the asymptotic class.'],
+['Count work','A loop over n items is usually O(n). Two nested loops over n items are usually O(n²). Repeatedly halving the problem often gives O(log n).']
+],code:'for i in range(n):       # n iterations\\n    work()\\n\\nfor i in range(n):\\n    for j in range(n):   # n × n iterations\\n        work()',quiz:[
+{type:'MCQ',q:'Which grows faster as n becomes large?',o:['n log n','n²','log n','n'],a:[1],why:'Quadratic growth eventually exceeds n log n.'},
+{type:'MSQ',q:'Which statements are correct?',o:['O(g(n)) is an upper bound','Ω(g(n)) is a lower bound','Θ(g(n)) is a tight bound','Big-O always means exact running time'],a:[0,1,2],why:'Big-O is not necessarily a tight or exact bound.'}
+]},
+{id:'search',name:'Searching algorithms',group:'algo',emoji:'🔎',color:'#e8f8ff',desc:'Linear search, binary search and the sorted-input requirement.',sections:[
+['Linear search','Check elements one by one. It works on unsorted data and takes O(n) time in the worst case.'],
+['Binary search','Binary search repeatedly halves the remaining search interval. It requires a sorted sequence and takes O(log n) comparisons.'],
+['Data structure matters','Binary search needs efficient access to the middle element. On an array this is O(1); on a linked list, locating the middle by traversal removes the usual efficiency advantage.'],
+['Boundary discipline','Use a consistent interval convention (for example, [low, high]) and update bounds so the search interval strictly shrinks.']
+],code:'low, high = 0, len(A)-1\\nwhile low <= high:\\n    mid = (low + high) // 2\\n    if A[mid] == x: return mid\\n    if A[mid] < x: low = mid + 1\\n    else: high = mid - 1',quiz:[
+{type:'MSQ',q:'Binary search achieves O(log n) time in the standard model on which inputs?',o:['Unsorted array','Sorted array','Sorted linked list with ordinary sequential access','Sorted array with random access'],a:[1,3],why:'It needs sorted order and efficient access to the middle element.'},
+{type:'NAT',q:'A binary search halves the candidate range at each comparison. Approximately how many halvings are needed to reduce 1024 candidates to 1?',o:['10','9','11','32'],a:[0],why:'1024 = 2¹⁰, so ten halvings reduce the range to one.'}
+]},
+{id:'sorting',name:'Sorting algorithms',group:'algo',emoji:'🫧',color:'#fff0e8',desc:'Bubble, insertion, selection, merge and quick sort behaviour.',sections:[
+['Why sorting?','Sorting arranges values by a key. It often enables faster searching, simpler aggregation and efficient merging.'],
+['Elementary sorts','Bubble sort repeatedly swaps adjacent out-of-order items. Insertion sort inserts each new item into a sorted prefix. Selection sort repeatedly selects the minimum remaining item.'],
+['Divide and conquer','Merge sort splits, sorts and merges: O(n log n) time and O(n) auxiliary space for arrays. Quicksort partitions around a pivot: expected O(n log n), worst O(n²).'],
+['Compare properties','Insertion sort is adaptive and efficient on nearly sorted small inputs. Merge sort has guaranteed O(n log n) time. Quicksort is often fast in practice but pivot choice matters.']
+],code:'# insertion sort\\nfor i in range(1, len(A)):\\n    key = A[i]\\n    j = i - 1\\n    while j >= 0 and A[j] > key:\\n        A[j+1] = A[j]\\n        j -= 1\\n    A[j+1] = key',quiz:[
+{type:'MCQ',q:'Which algorithm is typically O(n²) in the worst case but can be O(n) on an already sorted array with an early-exit check?',o:['Merge sort','Bubble sort','Heap sort','Counting sort'],a:[1],why:'Optimized bubble sort can stop after a pass with no swaps.'},
+{type:'MSQ',q:'Which statements are true?',o:['Merge sort has O(n log n) worst-case time','Quicksort always has O(n log n) worst-case time','Insertion sort can be efficient on nearly sorted data','Selection sort is stable in its standard in-place form'],a:[0,2],why:'Quicksort can degrade to O(n²); standard selection sort is not stable.'}
+]},
+{id:'recursion',name:'Recursion & recurrence relations',group:'algo',emoji:'🪆',color:'#f1edff',desc:'Base cases, recursive calls and solving simple recurrences.',sections:[
+['The mental model','A recursive algorithm solves a problem by calling itself on smaller instances. Every recursive path needs a base case that stops the calls.'],
+['Call stack','Each call stores its local state and return location. Deep recursion consumes stack space proportional to maximum call depth.'],
+['Recurrences','T(n)=T(n−1)+O(1) gives O(n). T(n)=T(n/2)+O(1) gives O(log n). T(n)=2T(n/2)+O(n) gives O(n log n).'],
+['Check the work','Count both the number of subproblems and the work done at each level. Do not count only the recursive calls.']
+],code:'def factorial(n):\\n    if n <= 1:          # base case\\n        return 1\\n    return n * factorial(n-1)',quiz:[
+{type:'MCQ',q:'What is the time complexity of T(n)=T(n/2)+1 with T(1)=1?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:[1],why:'The input halves at every level, producing logarithmically many levels.'},
+{type:'MCQ',q:'What is the main purpose of a base case?',o:['Make recursion faster in all cases','Stop further recursive calls','Sort the input','Allocate more stack memory'],a:[1],why:'A base case terminates the recursion.'}
+]},
+{id:'divide',name:'Divide & conquer',group:'algo',emoji:'🪓',color:'#eaf8f4',desc:'Split, solve subproblems and combine their results.',sections:[
+['The pattern','Divide a problem into smaller independent subproblems, solve each recursively, then combine their answers.'],
+['Three steps','Divide: split the input. Conquer: solve smaller instances. Combine: assemble the partial solutions into the full answer.'],
+['Examples','Merge sort divides an array into halves and merges sorted halves. Binary search discards half the search interval each step.'],
+['Analysis','Use a recurrence to model the subproblem count, subproblem size and combine cost.']
+],code:'solve(problem):\\n    if small(problem): return direct_answer\\n    parts = divide(problem)\\n    answers = [solve(p) for p in parts]\\n    return combine(answers)',quiz:[
+{type:'MCQ',q:'Which algorithm is a classic divide-and-conquer sorting algorithm?',o:['Insertion sort','Merge sort','Selection sort','Linear search'],a:[1],why:'Merge sort recursively sorts halves and combines them by merging.'},
+{type:'MCQ',q:'In merge sort, the combine step primarily:',o:['Chooses a pivot','Merges two sorted subarrays','Builds a hash table','Finds a shortest path'],a:[1],why:'The merge operation combines two sorted halves into one sorted sequence.'}
+]},
+{id:'greedy',name:'Greedy algorithms',group:'algo',emoji:'⚡',color:'#fff5dc',desc:'Locally optimal choices, proof intuition and classic patterns.',sections:[
+['The mental model','A greedy algorithm makes the best-looking choice at the current step and does not revise it later.'],
+['When it works','A greedy strategy needs a proof. Common ingredients are the greedy-choice property and optimal substructure. A locally attractive choice is not automatically globally optimal.'],
+['Classic examples','Activity selection chooses the compatible activity that finishes earliest. Fractional knapsack chooses by value-to-weight ratio. Minimum spanning tree algorithms use safe light edges.'],
+['Exam trap','Do not assume greedy solves 0/1 knapsack optimally. Fractional knapsack admits the ratio-based greedy strategy; 0/1 knapsack generally needs different reasoning.']
+],code:'sort activities by finish time\\nselect first activity\\nfor each next activity:\\n    if start >= finish_of_last_selected:\\n        select it',quiz:[
+{type:'MCQ',q:'For the activity-selection problem, the standard greedy choice is to select the compatible activity with:',o:['Earliest start time','Latest finish time','Earliest finish time','Longest duration'],a:[2],why:'Finishing earliest leaves the maximum remaining time for later activities.'},
+{type:'MCQ',q:'The simple value/weight greedy rule is guaranteed optimal for:',o:['0/1 knapsack','Fractional knapsack','Every scheduling problem','Every shortest-path problem'],a:[1],why:'Fractional items can be split, which makes the ratio strategy optimal.'}
+]},
+{id:'dp',name:'Dynamic programming',group:'algo',emoji:'🧠',color:'#f0eaff',desc:'Overlapping subproblems, optimal substructure and table design.',sections:[
+['The mental model','Dynamic programming (DP) solves related subproblems once and stores their answers instead of recomputing them.'],
+['Two ingredients','Overlapping subproblems: the same smaller states recur. Optimal substructure: an optimal solution can be assembled from optimal solutions to subproblems.'],
+['Two styles','Memoization is top-down recursion plus caching. Tabulation is bottom-up filling of a table in dependency order.'],
+['How to design a DP','Define the state precisely, write the transition, specify base cases, choose an evaluation order, and identify the requested final state.']
+],code:'# Fibonacci with memoization\\ndef fib(n, memo={}):\\n    if n <= 1: return n\\n    if n not in memo:\\n        memo[n] = fib(n-1, memo) + fib(n-2, memo)\\n    return memo[n]',quiz:[
+{type:'MSQ',q:'Which are core characteristics that motivate dynamic programming?',o:['Overlapping subproblems','Optimal substructure','Every choice is locally optimal','Storing solved subproblem results'],a:[0,1,3],why:'DP relies on reusable subproblem results and optimal substructure; it is not simply a greedy method.'},
+{type:'MCQ',q:'Top-down DP with caching is commonly called:',o:['Tabulation','Memoization','Partitioning','Backtracking'],a:[1],why:'Memoization stores results as recursive states are encountered.'}
+]},
+{id:'bfsdfs',name:'BFS & DFS',group:'algo',emoji:'🧭',color:'#e8f8ff',desc:'Graph traversal, queues, stacks and discovery order.',sections:[
+['Breadth-first search','BFS explores vertices in increasing distance (number of edges) from the start in an unweighted graph. It uses a queue.'],
+['Depth-first search','DFS explores as far as possible along a path before backtracking. It uses recursion or an explicit stack.'],
+['Complexity','With adjacency lists, BFS and DFS each take O(V+E) time because vertices and edges are processed a constant number of times.'],
+['Applications','BFS finds shortest paths in unweighted graphs. DFS supports cycle detection, connected components, topological sorting and structural analysis.']
+],code:'BFS(start):\\n    mark start; enqueue(start)\\n    while queue not empty:\\n        u = dequeue()\\n        for v in neighbors(u):\\n            if v unseen: mark v; enqueue(v)',quiz:[
+{type:'MCQ',q:'Which structure is used by standard BFS?',o:['Stack','Queue','Priority queue','Hash function'],a:[1],why:'A FIFO queue ensures vertices are explored by distance layers.'},
+{type:'MSQ',q:'Which tasks can DFS help with?',o:['Cycle detection','Connected components','Shortest path in every weighted graph','Topological sorting of a DAG'],a:[0,1,3],why:'DFS supports cycle/component analysis and topological sorting; it does not generally solve weighted shortest paths.'}
+]},
+{id:'shortest',name:'Shortest paths',group:'algo',emoji:'🛣️',color:'#eaf8f4',desc:'Dijkstra, Bellman–Ford and choosing by edge weights.',sections:[
+['Problem','Given a source vertex, find minimum-cost paths to other vertices. The right algorithm depends on edge-weight assumptions.'],
+['Dijkstra','Uses a greedy priority-queue strategy and assumes non-negative edge weights. With a binary heap and adjacency list, a common bound is O((V+E) log V).'],
+['Bellman–Ford','Relaxes all edges repeatedly, up to V−1 rounds. It supports negative edge weights and can detect a reachable negative-weight cycle with one extra pass.'],
+['Exam trap','Do not apply Dijkstra blindly when negative edges exist. A negative cycle reachable from the source means no finite shortest path for vertices affected by it.']
+],code:'dist[source] = 0\\nrepeat V-1 times:\\n    for each edge (u, v, w):\\n        if dist[u] + w < dist[v]:\\n            dist[v] = dist[u] + w',quiz:[
+{type:'MCQ',q:'Which condition is required for the standard Dijkstra algorithm to guarantee correctness?',o:['All edge weights are non-negative','The graph is a tree','All edge weights are equal','The graph is complete'],a:[0],why:'Negative edges can invalidate Dijkstra’s greedy finalization step.'},
+{type:'MCQ',q:'Which algorithm can handle negative edge weights and detect a reachable negative cycle?',o:['BFS','Dijkstra','Bellman–Ford','Binary search'],a:[2],why:'Bellman–Ford performs repeated edge relaxation and an additional cycle check.'}
+]},
+{id:'mst',name:'Minimum spanning trees',group:'algo',emoji:'🌐',color:'#fff0e8',desc:'Kruskal, Prim, cut intuition and spanning-tree properties.',sections:[
+['The goal','A spanning tree connects all vertices of a connected, undirected graph without cycles. A minimum spanning tree (MST) has minimum total edge weight.'],
+['Kruskal','Sort edges by weight and add the next lightest edge that does not create a cycle. Disjoint-set union (Union-Find) supports cycle checks efficiently.'],
+['Prim','Grow one tree from a start vertex, repeatedly adding the lightest edge that connects the current tree to a new vertex. A priority queue is commonly used.'],
+['Do not confuse','An MST minimizes total weight while connecting all vertices. A shortest-path tree minimizes distances from a chosen source; these are different objectives.']
+],code:'sort edges by increasing weight\\nfor edge (u, v):\\n    if find(u) != find(v):\\n        add edge to MST\\n        union(u, v)',quiz:[
+{type:'MCQ',q:'Kruskal’s algorithm adds an edge when:',o:['It is the heaviest edge','It connects vertices in different components','It creates a cycle','It is adjacent to the source'],a:[1],why:'Union-Find checks whether endpoints are already connected.'},
+{type:'MCQ',q:'A minimum spanning tree of a connected graph with V vertices has how many edges?',o:['V','V−1','V+1','E−1'],a:[1],why:'Every tree on V vertices has exactly V−1 edges.'}
+]},
+{id:'topo',name:'Topological sorting',group:'algo',emoji:'🧱',color:'#f1edff',desc:'Ordering dependencies in directed acyclic graphs.',sections:[
+['The problem','A topological ordering of a directed graph places u before v for every directed edge u→v. Such an ordering exists exactly when the graph is a DAG.'],
+['Kahn’s algorithm','Compute indegrees, enqueue all zero-indegree vertices, repeatedly remove one and reduce the indegree of its outgoing neighbours.'],
+['DFS method','Run DFS and place each vertex in reverse finishing-time order. A directed cycle prevents a valid topological ordering.'],
+['Applications','Course prerequisites, build systems, task scheduling and dependency resolution.']
+],code:'queue = all vertices with indegree 0\\nwhile queue:\\n    u = queue.pop()\\n    output.append(u)\\n    for v in neighbors(u):\\n        indegree[v] -= 1\\n        if indegree[v] == 0: queue.push(v)',quiz:[
+{type:'MCQ',q:'A topological ordering exists for:',o:['Every undirected graph','A directed acyclic graph','Every directed graph','Only complete graphs'],a:[1],why:'A directed cycle would require each vertex in the cycle to appear before itself.'},
+{type:'MCQ',q:'In Kahn’s algorithm, which vertices enter the queue initially?',o:['Vertices with outdegree zero','Vertices with indegree zero','All vertices','Vertices with maximum degree'],a:[1],why:'A zero-indegree vertex has no unmet prerequisites.'}
+]}
+];
+const state={view:'home',topic:null,q:0,selected:[],checked:false,feedback:false,finalQs:[],finalIndex:0,finalScore:0};
+const progress=JSON.parse(localStorage.getItem('dalab-progress')||'{}');
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem('dalab-progress',JSON.stringify(progress));updateProgress()}
+function doneCount(){return topics.filter(t=>progress[t.id]).length}
+function updateProgress(){let n=doneCount(),p=Math.round(n/topics.length*100);$('#sidePct').textContent=p+'%';$('#sideBar').style.width=p+'%';$('#sideCount').textContent=n+' of '+topics.length+' topics completed';$('#streak').textContent=n+' completed'}
+function nav(view){state.view=view;state.topic=null;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===view));render()}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));
+function topicCard(t){return `<article class="topic" onclick="openTopic('${t.id}')"><div class="topic-top"><div class="topic-emoji" style="background:${t.color}">${t.emoji}</div><span class="tag">${t.group==='data'?'DATA STRUCTURES':'ALGORITHMS'}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="topic-foot"><span>${t.quiz.length} practice questions</span><span>${progress[t.id]?'✓ Completed':'Start learning →'}</span></div><div class="mini-track"><span style="width:${progress[t.id]?'100':'0'}%"></span></div></article>`}
+function home(){let n=doneCount();return `<section class="hero"><div class="eyebrow">Your focused GATE DA workspace</div><h1>Understand the idea.<br>Then earn the marks.</h1><p>A concept-first path through Data Structures & Algorithms. Learn with small examples, test your understanding, and finish with a cumulative challenge.</p><div class="hero-stats"><div><b>${topics.length}</b><span>CORE TOPICS</span></div><div><b>${topics.reduce((a,t)=>a+t.quiz.length,0)}+</b><span>TOPIC QUESTIONS</span></div><div><b>${n}/${topics.length}</b><span>COMPLETED</span></div></div></section>
+<div class="section-head"><div><h2>Your dashboard</h2><p>Progress is saved in this browser.</p></div><button class="btn secondary" onclick="nav('final')">Take final challenge →</button></div>
+<div class="cards"><div class="card"><div class="metric"><div class="metric-icon" style="background:#f0eaff">📚</div><div><b>${topics.filter(t=>t.group==='data').length}</b><small>Data structure modules</small></div></div></div><div class="card"><div class="metric"><div class="metric-icon" style="background:#e8f8ff">⚙️</div><div><b>${topics.filter(t=>t.group==='algo').length}</b><small>Algorithm modules</small></div></div></div><div class="card"><div class="metric"><div class="metric-icon" style="background:#e8faf4">🏆</div><div><b>${n*100/topics.length|0}%</b><small>Learning path completed</small></div></div></div></div>
+<div class="section-head"><div><h2>Continue learning</h2><p>Pick a module. Complete its lesson and topic quiz to mark it done.</p></div></div><div class="topic-grid">${topics.slice(0,6).map(topicCard).join('')}</div>
+<div class="section-head"><div><h2>All topics</h2><p>Arranged as a study path, not a CSE subject dump.</p></div><div class="toolbar"><input class="search" id="filter" placeholder="Find a topic…" oninput="filterTopics(this.value)"></div></div><div class="topic-grid" id="allTopics">${topics.map(topicCard).join('')}</div>
+<p class="footer-note">Scope note: this workspace filters the uploaded question bank for GATE DA / DS&AI provenance where available. Explanations and extra practice items are original teaching material aligned to the DA data-structures-and-algorithms track.</p>`}
+function filterTopics(v){$('#allTopics').innerHTML=topics.filter(t=>(t.name+' '+t.desc).toLowerCase().includes(v.toLowerCase())).map(topicCard).join('')||'<div class="empty">No matching topics.</div>'}
+function groupView(group){let arr=topics.filter(t=>t.group===group);return `<div class="section-head"><div><h2>${group==='data'?'Data structures':'Algorithms'}</h2><p>${group==='data'?'Build the vocabulary of the structures that store and organise data.':'Learn how to search, sort, optimise and reason about graph problems.'}</p></div></div><div class="topic-grid">${arr.map(topicCard).join('')}</div>`}
+function openTopic(id){state.topic=id;state.q=0;state.selected=[];state.checked=false;state.feedback=false;render()}
+const pyqRefs={stacks:'GATE DA 2025 · Q54 (stack trace)',hash:'GATE DA 2025 · Q8 (linear probing)',search:'GATE DA 2025 · Q17; GATE DA 2026 · Q21; DS&AI 2024 · Q30',sorting:'GATE DA 2025 · Q19; GATE DA 2026 · Q39; DS&AI 2024 · Q35',bfsdfs:'GATE DA 2025 · Q55 (DFS traversal)'};
+function lesson(t){return `<div class="content"><div><article class="lesson-card"><div class="tag">${t.group==='data'?'DATA STRUCTURES':'ALGORITHMS'} · LESSON</div>${pyqRefs[t.id]?`<div class="callout" style="margin-top:13px"><b>Question-bank match:</b> ${pyqRefs[t.id]} <span style="font-size:11px;opacity:.8">· source-tagged in your PDF</span></div>`:''}<h1>${t.emoji} ${t.name}</h1><p style="color:var(--muted)">${t.desc}</p>${t.sections.map((s,i)=>`<h2>${i+1}. ${s[0]}</h2><p>${s[1]}</p>`).join('')}<h2>Worked example / pseudocode</h2><div class="code">${t.code.replaceAll('\\n','\n').replaceAll('<','&lt;').replaceAll('>','&gt;')}</div><div class="callout teal"><b>Quick check:</b> Before attempting the quiz, explain the key operation and its time complexity in your own words. If you cannot, revisit the relevant section.</div><div class="toolbar" style="margin-top:20px"><button class="btn" onclick="document.getElementById('topicQuiz').scrollIntoView({behavior:'smooth'})">Start topic quiz ↓</button><button class="btn ghost" onclick="nav('${t.group}')">Back to ${t.group==='data'?'data structures':'algorithms'}</button></div></article>
+<div id="topicQuiz">${quizPanel(t)}</div></div><div class="lesson-aside"><div class="aside-card"><h3>In this lesson</h3><div class="outline">${t.sections.map((s,i)=>`<button onclick="document.querySelectorAll('.lesson-card h2')[${i}].scrollIntoView({behavior:'smooth'})">${i+1}. ${s[0]}</button>`).join('')}<button onclick="document.querySelector('.lesson-card h2:last-of-type').scrollIntoView({behavior:'smooth'})">Worked example</button></div></div><div class="aside-card"><h3>Module progress</h3><p style="font-size:12px;color:var(--muted)">${progress[t.id]?'Completed ✓':'Not completed yet'}</p><div class="track"><span style="width:${progress[t.id]?'100':'0'}%"></span></div><p style="font-size:11px;color:var(--muted)">Pass the topic quiz to mark this module complete.</p></div><div class="aside-card"><h3>Exam focus</h3><p style="font-size:12px;color:var(--muted)">Prioritise understanding the invariant, operation costs, and the conditions under which an algorithm is valid.</p></div></div></div>`}
+function quizPanel(t){let q=t.quiz[state.q];return `<section class="quiz"><div class="quiz-head"><h2>Topic practice</h2><span class="qtype">${q.type} · ${state.q+1} / ${t.quiz.length}</span></div><div class="track"><span style="width:${(state.q+1)/t.quiz.length*100}%"></span></div><div class="question">${q.q}</div><div>${q.o.map((o,i)=>`<label class="option ${state.checked?(q.a.includes(i)?'correct':(state.selected.includes(i)?'wrong':'')):''}"><input type="${q.type==='MSQ'?'checkbox':'radio'}" name="answer" value="${i}" ${state.selected.includes(i)?'checked':''} ${state.checked?'disabled':''} onchange="choose(${i},'${q.type}')"><span><b>${String.fromCharCode(65+i)}.</b> ${o}</span></label>`).join('')}</div>${state.feedback?`<div class="feedback ${q.a.length===state.selected.length&&q.a.every(x=>state.selected.includes(x))?'good':'bad'}"><b>${q.a.length===state.selected.length&&q.a.every(x=>state.selected.includes(x))?'Correct!':'Not quite.'}</b> ${q.why}</div>`:''}<div class="toolbar"><button class="btn" onclick="checkAnswer('${t.id}')" ${state.checked?'disabled':''}>Check answer</button>${state.checked?`<button class="btn secondary" onclick="nextQuestion('${t.id}')">${state.q===t.quiz.length-1?'Finish module':'Next question →'}</button>`:''}<button class="btn ghost" onclick="resetQuiz('${t.id}')">Reset quiz</button></div></section>`}
+function choose(i,type){if(state.checked)return;if(type==='MSQ'){state.selected=state.selected.includes(i)?state.selected.filter(x=>x!==i):[...state.selected,i]}else state.selected=[i];render()}
+function checkAnswer(id){if(!state.selected.length){alert('Select an answer first.');return}state.checked=true;state.feedback=true;render()}
+function nextQuestion(id){let t=topics.find(x=>x.id===id);if(state.q<t.quiz.length-1){state.q++;state.selected=[];state.checked=false;state.feedback=false;render()}else{progress[id]=true;save();render()}}
+function resetQuiz(id){state.q=0;state.selected=[];state.checked=false;state.feedback=false;render()}
+function finalView(){if(!state.finalQs.length){state.finalQs=topics.flatMap(t=>t.quiz.map(q=>({...q,topic:t.name}))).sort(()=>Math.random()-.5).slice(0,15);state.finalIndex=0;state.finalScore=0;state.finalSelected=[];state.finalChecked=false}
+if(state.finalIndex>=state.finalQs.length)return `<div class="complete"><h2>🏁 Challenge complete</h2><p>You scored <b>${state.finalScore} / ${state.finalQs.length}</b>. ${state.finalScore>=12?'Excellent work.':'Review the topics you found difficult, then try again.'}</p><button class="btn" onclick="restartFinal()">Retake challenge</button></div>`;
+let q=state.finalQs[state.finalIndex];return `<section class="hero"><div class="eyebrow">Cumulative assessment</div><h1>The DA DSA challenge</h1><p>15 mixed questions across the Data Structures & Algorithms learning path. Take it after finishing the topic modules.</p><div class="hero-stats"><div><b>${state.finalIndex+1}/15</b><span>QUESTION</span></div><div><b>${state.finalScore}</b><span>SCORE</span></div><div><b>${doneCount()}/${topics.length}</b><span>TOPICS DONE</span></div></div></section><section class="quiz"><div class="quiz-head"><h2>${q.topic}</h2><span class="qtype">${q.type}</span></div><div class="track"><span style="width:${(state.finalIndex+1)/15*100}%"></span></div><div class="question">${q.q}</div>${q.o.map((o,i)=>`<label class="option ${state.finalChecked?(q.a.includes(i)?'correct':(state.finalSelected.includes(i)?'wrong':'')):''}"><input type="${q.type==='MSQ'?'checkbox':'radio'}" name="final" ${state.finalSelected.includes(i)?'checked':''} ${state.finalChecked?'disabled':''} onchange="chooseFinal(${i},'${q.type}')"><span><b>${String.fromCharCode(65+i)}.</b> ${o}</span></label>`).join('')}${state.finalChecked?`<div class="feedback ${q.a.length===state.finalSelected.length&&q.a.every(x=>state.finalSelected.includes(x))?'good':'bad'}">${q.why}</div>`:''}<div class="toolbar"><button class="btn" onclick="checkFinal()" ${state.finalChecked?'disabled':''}>Check answer</button>${state.finalChecked?`<button class="btn secondary" onclick="nextFinal()">Continue →</button>`:''}</div></section>`}
+function chooseFinal(i,type){if(state.finalChecked)return;if(type==='MSQ')state.finalSelected=state.finalSelected.includes(i)?state.finalSelected.filter(x=>x!==i):[...state.finalSelected,i];else state.finalSelected=[i];render()}
+function checkFinal(){if(!state.finalSelected.length){alert('Select an answer first.');return}state.finalChecked=true;let q=state.finalQs[state.finalIndex];if(q.a.length===state.finalSelected.length&&q.a.every(x=>state.finalSelected.includes(x)))state.finalScore++;render()}
+function nextFinal(){state.finalIndex++;state.finalSelected=[];state.finalChecked=false;render()}
+function restartFinal(){state.finalQs=[];state.finalIndex=0;state.finalScore=0;render()}
+function render(){updateProgress();let v=$('#view');if(state.topic){let t=topics.find(x=>x.id===state.topic);v.innerHTML=lesson(t);return}if(state.view==='home')v.innerHTML=home();else if(state.view==='data'||state.view==='algo')v.innerHTML=groupView(state.view);else v.innerHTML=finalView()}
+render();
+</script>
+</body></html>
